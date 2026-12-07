@@ -27,3 +27,37 @@
 .button:active {
   background-color: #3568a1;
 }
+
+/*Form inputs*/
+.formInput {
+  font-size: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: #274C77;
+}
+.formInput input {
+  padding: 0.6rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #545553;
+  margin-top: 10px;
+  border-color: #8B8C89;
+  border-radius: 10px;
+  border-width: 1px;
+  border-style: solid;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+.formInput input:focus {
+  outline-color: #6096BA;
+  border-color: #6096BA;
+  outline-style: solid;
+  outline-width: 2px;
+  outline-offset: -1px;
+  background-color: #d7edff;
+  transition: background-color 0.3s ease;
+}
+.formInput label {
+  font-size: 1.2rem;
+}
