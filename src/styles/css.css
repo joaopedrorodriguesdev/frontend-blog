@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+
+/*Regular button*/
+.button {
+  color: #E7ECEF;
+  background-color: #274C77;
+  padding: 0.8rem;
+  padding-left: 1.2rem ;
+  padding-right: 1.2rem ;
+  border-style: none;
+  border-width: 0px;
+  border-radius: 25px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.1rem;
+}
+.button:hover {
+  background-color: #1d3a5a;
+}
+.button:active {
+  background-color: #3568a1;
+}
