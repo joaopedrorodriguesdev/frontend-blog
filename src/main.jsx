@@ -10,7 +10,7 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="login" element={<FormInput maxlength={200} minlength={5} required={true} type={"text"} placeholder={"youremail@gmail.com"} name={"email"} label={"Email address:"}/>}/>
+        <Route path="login" element={<Button>Botão massa</Button>}/>
       </Routes>
     </BrowserRouter>
   </StrictMode>,

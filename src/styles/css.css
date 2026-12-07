@@ -7,6 +7,10 @@
   font-family: "Roboto", sans-serif;
 }
 
+body {
+  background-color: #E7ECEF;
+}
+
 /*Regular button*/
 .button {
   color: #E7ECEF;
@@ -37,10 +41,11 @@
   color: #274C77;
 }
 .formInput input {
-  padding: 0.6rem;
+  padding: 0.8rem;
   font-family: inherit;
   font-size: 1rem;
   color: #545553;
+  background-color: white;
   margin-top: 10px;
   border-color: #8B8C89;
   border-radius: 10px;
