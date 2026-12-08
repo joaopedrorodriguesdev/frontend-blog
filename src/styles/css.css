@@ -46,7 +46,7 @@ body {
   font-size: 1rem;
   color: #545553;
   background-color: white;
-  margin-top: 10px;
+  margin-top: 12px;
   border-color: #8B8C89;
   border-radius: 10px;
   border-width: 1px;
@@ -65,4 +65,40 @@ body {
 }
 .formInput label {
   font-size: 1.2rem;
+}
+
+/*Center all*/
+div.center-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+/*White box*/
+div.white-box {
+  background-color: white;
+  padding: 13px;
+  margin-left: 15%;
+  margin-right: 15%;
+  border-radius: 20px;
+  width: 600px;
+  height: 300px;
+  box-shadow: 0px 0px 8px 3px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 768px) {
+  div.white-box {
+    min-width: 95%;
+  }
+}
+
+/*margin top*/
+.mt {
+  margin-top: 16px;
+}
+
+.text-center {
+  text-align: center;
 }
