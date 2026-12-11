@@ -3,7 +3,7 @@ import CenterPage from "../components/Center/CenterPage";
 import WhiteBox from "../components/WhiteBox/WhiteBox";
 import FormInput from '../components/FormInput/FormInput';
 
-export default function LoginPage() {
+export default function RegisterPage() {
   return <>
     <CenterPage>
       <WhiteBox className={"testing"}>
