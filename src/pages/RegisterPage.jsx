@@ -2,13 +2,25 @@ import Button from "../components/Button/Button";
 import CenterPage from "../components/Center/CenterPage";
 import WhiteBox from "../components/WhiteBox/WhiteBox";
 import FormInput from '../components/FormInput/FormInput';
-import FormComponent from "../components/FormComponent/formComponent";
+import constants from "../config/constants.js";
 import { useRef } from "react";
 
 export default function RegisterPage() {
 
   function handleRegister() {
-    alert("Email: " + emailRef.current.value + " " + " Password_1: " + password_1Ref.current.value + " " + " Password_2: " + password_2Ref.current.value + " " + " Username: " + usernameRef.current.value);
+    if(password_1Ref.current.value !== password_2Ref.current.value) {
+      alert("Passwords must be equal");
+      return;
+    }
+
+    fetch(constants.apiURL + "/register", {
+      method: "POST",
+      body: JSON.stringify({
+        "username": usernameRef.current.value,
+        "email": emailRef.current.value,
+        "password": password_1Ref.current.value
+      })
+    })
   }
 
   const emailRef = useRef();
@@ -19,13 +31,11 @@ export default function RegisterPage() {
   return <>
     <CenterPage>
       <WhiteBox className={"testing"}>
-        <FormComponent>
-          <FormInput type="email" name="email" label="Email address" placeholder={"youremail@gmail.com"} maxlength={255} minlength={5} required={true} className={"mt"} ref={emailRef}/>
-          <FormInput type="password" name="password_1" label="Password" placeholder={""} maxlength={120} minlength={1} required={true} className={"mt"} ref={password_1Ref}/>
-          <FormInput type="password" name="password_2" label="Confirm password" placeholder={""} maxlength={120} minlength={1} required={true} className={"mt"} ref={password_2Ref}/>
-          <FormInput type="text" name="username" label="Username" placeholder={"brazilian_guy_67"} maxlength={80} minlength={5} required={true} className={"mt"} ref={usernameRef}/>
-          <Button className={"mt"} onClick={handleRegister}>Register</Button>
-        </FormComponent>
+        <FormInput type="email" name="email" label="Email address" placeholder={"youremail@gmail.com"} maxlength={255} minlength={5} required={true} className={"mt"} ref={emailRef}/>
+        <FormInput type="password" name="password_1" label="Password" placeholder={""} maxlength={120} minlength={1} required={true} className={"mt"} ref={password_1Ref}/>
+        <FormInput type="password" name="password_2" label="Confirm password" placeholder={""} maxlength={120} minlength={1} required={true} className={"mt"} ref={password_2Ref}/>
+        <FormInput type="text" name="username" label="Username" placeholder={"brazilian_guy_67"} maxlength={80} minlength={5} required={true} className={"mt"} ref={usernameRef}/>
+        <Button className={"mt"} onClick={handleRegister}>Register</Button>
       </WhiteBox>
     </CenterPage>
   </>
