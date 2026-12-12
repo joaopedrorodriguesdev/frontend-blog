@@ -15,12 +15,22 @@ export default function RegisterPage() {
 
     fetch(constants.apiURL + "/register", {
       method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
       body: JSON.stringify({
         "username": usernameRef.current.value,
         "email": emailRef.current.value,
         "password": password_1Ref.current.value
       })
-    })
+    }).then((response) => {
+      if(!response.ok) {
+        alert("Failed to register user");
+      }
+      if(response.ok) {
+        alert("Success");
+      }
+    });
   }
 
   const emailRef = useRef();
