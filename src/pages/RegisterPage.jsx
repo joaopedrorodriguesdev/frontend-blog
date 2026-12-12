@@ -7,12 +7,16 @@ import { useRef } from "react";
 
 export default function RegisterPage() {
 
+  //Fazer essas mesmas lógicas na página de login
+
   function handleRegister() {
+    //Aqui tenho que fazer com que uma mensagem apareça no fundo explicando o erro
     if(password_1Ref.current.value !== password_2Ref.current.value) {
       alert("Passwords must be equal");
       return;
     }
 
+    //Fazer lógica do 400 / 500, ou usuário já existe, ou email já cadastrado ou erro interno
     fetch(constants.apiURL + "/register", {
       method: "POST",
       headers: {
