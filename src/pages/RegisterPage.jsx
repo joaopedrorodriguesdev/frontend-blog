@@ -3,7 +3,7 @@ import CenterPage from "../components/Center/CenterPage";
 import WhiteBox from "../components/WhiteBox/WhiteBox";
 import FormInput from '../components/FormInput/FormInput';
 import constants from "../config/constants.js";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 export default function RegisterPage() {
 
@@ -29,9 +29,15 @@ export default function RegisterPage() {
       })
     }).then((response) => {
       if(!response.ok) {
-        alert("Failed to register user");
+        if(response.status == 400) {
+          setMessage("Email or username already registered");
+        }
+        if(response.status == 500) {
+          setMessage("Internal server error, try later");
+        }
       }
       if(response.ok) {
+        setMessage("");
         alert("Success");
       }
     });
@@ -42,6 +48,8 @@ export default function RegisterPage() {
   const password_2Ref = useRef();
   const usernameRef = useRef();
 
+  const [message, setMessage] = useState("");
+
   return <>
     <CenterPage>
       <WhiteBox className={"testing"}>
@@ -49,6 +57,7 @@ export default function RegisterPage() {
         <FormInput type="password" name="password_1" label="Password" placeholder={""} maxlength={120} minlength={1} required={true} className={"mt"} ref={password_1Ref}/>
         <FormInput type="password" name="password_2" label="Confirm password" placeholder={""} maxlength={120} minlength={1} required={true} className={"mt"} ref={password_2Ref}/>
         <FormInput type="text" name="username" label="Username" placeholder={"brazilian_guy_67"} maxlength={80} minlength={5} required={true} className={"mt"} ref={usernameRef}/>
+        <p style={{color:"red",fontWeight:"bold"}} className="mt">{message}</p>
         <Button className={"mt"} onClick={handleRegister}>Register</Button>
       </WhiteBox>
     </CenterPage>

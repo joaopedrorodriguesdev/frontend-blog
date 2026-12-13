@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Button from "../components/Button/Button";
 import CenterPage from "../components/Center/CenterPage";
 import WhiteBox from "../components/WhiteBox/WhiteBox";
@@ -18,23 +18,31 @@ export default function LoginPage() {
         "password": passwordRef.current.value
       })
     }).then((response) => {
+      console.log(response);
       if(!response.ok) {
-        alert("Failed to login");
+        if(response.status == 500) {
+          setMessage("Internal server error, try later");
+        }
+        if(response.status == 401) {
+          setMessage("Incorect email or password");
+        }
       }
       if(response.ok) {
-        alert("Success");
+        setMessage("");
+        alert("OK! test");
       }
     });
   }
 
   const emailRef = useRef();
   const passwordRef = useRef();
-
+  const [message, setMessage] = useState("");
   return <>
     <CenterPage>
       <WhiteBox className={"testing"}>
         <FormInput type="email" name="email" label="Email address" placeholder={"youremail@gmail.com"} maxlength={255} minlength={5} required={true} className={"mt"} ref={emailRef}/>
         <FormInput type="password" name="password" label="Password" placeholder={""} maxlength={120} minlength={1} required={true} className={"mt"} ref={passwordRef}/>
+        <p style={{color:"red",fontWeight:"bold"}} className="mt">{message}</p>
         <Button className={"mt"} onClick={handleLogin}>Login</Button>
       </WhiteBox>
     </CenterPage>
