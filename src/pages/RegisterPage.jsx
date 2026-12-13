@@ -4,12 +4,14 @@ import WhiteBox from "../components/WhiteBox/WhiteBox";
 import FormInput from '../components/FormInput/FormInput';
 import constants from "../config/constants.js";
 import { useRef, useState } from "react";
+import CoolAlert from "../components/CoolAlert/CoolAlert.jsx";
 
 export default function RegisterPage() {
 
   //Fazer essas mesmas lógicas na página de login
 
   function handleRegister() {
+
     //Aqui tenho que fazer com que uma mensagem apareça no fundo explicando o erro
     if(password_1Ref.current.value !== password_2Ref.current.value) {
       alert("Passwords must be equal");
@@ -38,10 +40,16 @@ export default function RegisterPage() {
       }
       if(response.ok) {
         setMessage("");
-        alert("Success");
+        setAlertVisible(true);
       }
     });
   }
+
+  function handleClose() {
+    setAlertVisible(false);
+  }
+  
+  const [alertVisible, setAlertVisible] = useState(false);
 
   const emailRef = useRef();
   const password_1Ref = useRef();
@@ -61,5 +69,6 @@ export default function RegisterPage() {
         <Button className={"mt"} onClick={handleRegister}>Register</Button>
       </WhiteBox>
     </CenterPage>
+    <CoolAlert isVisible={alertVisible} message={"User registered successfully"} handleClose={handleClose}></CoolAlert>
   </>
 }

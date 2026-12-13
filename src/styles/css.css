@@ -128,3 +128,22 @@ div.white-box {
 .btn-show-password:active {
   background-color: #63ace7;
 }
+
+/*Custom alert component styles*/
+.alertDiv {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: rgba(0,0,0,0.2);
+  width: 100vw;
+  height: 100vh;
+}
+
+.alertBox {
+  background-color: white;
+  border-radius: 10px;
+  border-style: none;
+  padding: 13px;
+  width: 300px;
+  height: fit-content;
+}

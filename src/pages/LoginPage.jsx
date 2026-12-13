@@ -29,14 +29,19 @@ export default function LoginPage() {
       }
       if(response.ok) {
         setMessage("");
-        alert("OK! test");
       }
     });
+  }
+
+  function handleClose() {
+
   }
 
   const emailRef = useRef();
   const passwordRef = useRef();
   const [message, setMessage] = useState("");
+
+  const [alertVisible, setAlertVisible] = useState(false);
   return <>
     <CenterPage>
       <WhiteBox className={"testing"}>
