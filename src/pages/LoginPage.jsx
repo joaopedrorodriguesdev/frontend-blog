@@ -3,11 +3,28 @@ import Button from "../components/Button/Button";
 import CenterPage from "../components/Center/CenterPage";
 import WhiteBox from "../components/WhiteBox/WhiteBox";
 import FormInput from '../components/FormInput/FormInput';
+import constants from "../config/constants.js";
 
 export default function LoginPage() {
 
   function handleLogin() {
-    alert("Email: " + emailRef.current.value + " " + " Password: " + passwordRef.current.value);
+    fetch(constants.apiURL + "/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        "email": emailRef.current.value,
+        "password": passwordRef.current.value
+      })
+    }).then((response) => {
+      if(!response.ok) {
+        alert("Failed to login");
+      }
+      if(response.ok) {
+        alert("Success");
+      }
+    });
   }
 
   const emailRef = useRef();
