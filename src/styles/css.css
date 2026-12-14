@@ -76,6 +76,11 @@ div.center-page {
   height: 100vh;
 }
 
+div.center-horizontal {
+  display: flex;
+  justify-content: center;
+}
+
 /*White box*/
 div.white-box {
   background-color: white;
@@ -146,4 +151,34 @@ div.white-box {
   padding: 13px;
   width: 300px;
   height: fit-content;
+}
+
+/*Header*/
+.header {
+  background-color: #6096BA;
+  padding: 15px;
+  position: sticky;
+  top: 0px;
+}
+
+/*Posts container*/
+div.posts-container {
+  width: 900px;
+  height: fit-content;
+  max-height: 100%;
+  padding: 15px;
+  background-color: white;
+  box-shadow: 0px 0px 8px 3px rgba(0,0,0,0.2);
+  border-radius: 10px;
+  overflow: scroll;
+}
+
+@media (max-width: 900px) {
+  div.posts-container {
+    width: 100%;
+  }
+}
+
+h1 {
+  color: #274C77;
 }

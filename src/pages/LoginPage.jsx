@@ -33,15 +33,12 @@ export default function LoginPage() {
     });
   }
 
-  function handleClose() {
-
-  }
-
+  
   const emailRef = useRef();
   const passwordRef = useRef();
   const [message, setMessage] = useState("");
 
-  const [alertVisible, setAlertVisible] = useState(false);
+
   return <>
     <CenterPage>
       <WhiteBox className={"testing"}>
